@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIG ID — AI Çözüm Ortaklığı</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--fg:#e6e6e6;--muted:#8c8c8c;--primary:hsl(270,100%,65%);
+  --surface:hsl(270,20%,8%,0.6);--neon:270 100% 65%;
+}
+::selection{background:hsl(270,100%,65%,0.3);color:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'Rajdhani',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+
+.section{padding:5rem 1.5rem;position:relative;max-width:1200px;margin:0 auto}
+@media(min-width:768px){.section{padding:6rem 3rem}}
+.section-headline{font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,3.5vw,2.8rem);letter-spacing:.15em;color:var(--fg);margin-bottom:1.5rem;line-height:1.2}
+.section-label{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.3em;color:hsl(270,100%,65%,0.5);display:block;margin-bottom:1rem}
+.neon-divider{height:1px;background:linear-gradient(90deg,transparent,var(--primary),transparent);margin:0;opacity:.5}
+.text-primary{color:var(--primary)}
+.text-muted{color:var(--muted)}
+.text-glow{text-shadow:0 0 20px hsl(var(--neon)/0.6),0 0 40px hsl(var(--neon)/0.3)}
+.text-glow-sm{text-shadow:0 0 10px hsl(var(--neon)/0.4)}
+
+/* Segment tabs */
+.seg-tabs{display:flex;gap:0;margin-bottom:3rem;border-bottom:1px solid hsl(270,100%,65%,0.2)}
+.seg-tab{flex:1;padding:1.2rem 1rem;background:transparent;border:none;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:clamp(.6rem,1.5vw,.85rem);letter-spacing:.15em;color:var(--muted);transition:all .4s;position:relative;text-align:center}
+.seg-tab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--primary);transform:scaleX(0);transition:transform .4s}
+.seg-tab.active{color:var(--primary)}
+.seg-tab.active::after{transform:scaleX(1)}
+.seg-tab:hover{color:var(--fg)}
+.seg-tab .seg-num{display:block;font-family:'Space Mono',monospace;font-size:.6rem;color:hsl(270,100%,65%,0.4);margin-bottom:.3rem;letter-spacing:.2em}
+
+/* Segment content */
+.seg-panel{display:none;animation:fadeUp .5s ease}
+.seg-panel.active{display:block}
+.seg-intro{font-size:1.05rem;color:var(--muted);margin-bottom:.5rem;line-height:1.7}
+.seg-intro strong{color:var(--primary);font-weight:600}
+.seg-subtitle{font-family:'Orbitron',sans-serif;font-size:clamp(.9rem,2vw,1.2rem);color:var(--fg);letter-spacing:.1em;margin-bottom:2rem}
+
+/* Service cards */
+.svc-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.svc-grid.cols-2{grid-template-columns:1fr 1fr}.svc-grid.cols-3{grid-template-columns:1fr 1fr 1fr}}
+.svc-card{background:var(--surface);backdrop-filter:blur(20px);border:1px solid hsl(270,100%,65%,0.12);padding:2rem;transition:all .5s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--primary);opacity:0;transition:opacity .4s}
+.svc-card:hover{border-color:hsl(270,100%,65%,0.3);box-shadow:0 0 20px hsl(270,100%,65%,0.15)}
+.svc-card:hover::before{opacity:1}
+.svc-card .svc-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+.svc-card h4{font-family:'Orbitron',sans-serif;font-size:.9rem;letter-spacing:.1em;color:var(--fg);margin-bottom:.75rem;transition:color .3s}
+.svc-card:hover h4{color:var(--primary)}
+.svc-card .svc-desc{font-size:.95rem;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.svc-card .svc-result{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.1em;padding-top:.75rem;border-top:1px solid hsl(270,100%,65%,0.1)}
+.svc-card .svc-result span{color:var(--primary)}
+
+/* Comparison strip */
+.compare-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+@media(max-width:767px){.compare-strip{grid-template-columns:1fr}}
+.compare-card{background:var(--surface);border:1px solid hsl(270,100%,65%,0.12);padding:1.5rem;text-align:center}
+.compare-card .cc-label{font-family:'Space Mono',monospace;font-size:.6rem;color:hsl(270,100%,65%,0.5);letter-spacing:.2em;margin-bottom:.75rem;display:block}
+.compare-card .cc-title{font-family:'Orbitron',sans-serif;font-size:clamp(.8rem,1.5vw,1rem);letter-spacing:.1em;color:var(--fg);margin-bottom:1rem}
+.compare-card .cc-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid hsl(270,100%,65%,0.06);font-size:.85rem}
+.compare-card .cc-row .cc-k{color:var(--muted)}
+.compare-card .cc-row .cc-v{color:var(--fg);font-weight:600}
+
+/* CTA */
+.seg-cta{text-align:center;padding:4rem 1rem}
+.seg-cta a{display:inline-block;padding:.75rem 2.5rem;border:1px solid var(--primary);font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:.3em;color:var(--primary);text-decoration:none;transition:all .5s}
+.seg-cta a:hover{background:var(--primary);color:#fff}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="section reveal" id="ai-cozumler">
+  <span class="section-label">/ AI ÇÖZÜM ORTAKLIĞI</span>
+  <h2 class="section-headline">İŞİNİZİ BÜYÜTECEK<br><span class="text-primary text-glow">AI SİSTEMLERİ</span></h2>
+  <p style="font-size:1.1rem;color:var(--muted);max-width:600px;margin-bottom:2.5rem">İhtiyacınıza göre üç farklı seviyede hizmet sunuyoruz. Küçük adımlarla başlayın, büyüdükçe ilerleyin.</p>
+</div>
+
+<!-- SEGMENT TABS -->
+<div style="max-width:1200px;margin:0 auto;padding:0 1.5rem">
+  <div class="seg-tabs">
+    <button class="seg-tab active" onclick="showSeg(0)">
+      <span class="seg-num">SEGMENT 01</span>
+      HIZLI BAŞLA
+    </button>
+    <button class="seg-tab" onclick="showSeg(1)">
+      <span class="seg-num">SEGMENT 02</span>
+      DERİN ANALİZ
+    </button>
+    <button class="seg-tab" onclick="showSeg(2)">
+      <span class="seg-num">SEGMENT 03</span>
+      KURUMSAL AI
+    </button>
+  </div>
+</div>
+
+<!-- ===== SEGMENT 01 ===== -->
+<div class="section seg-panel active" id="seg0">
+  <p class="seg-intro"><strong>Haftalarda kurulum, anında sonuç.</strong> Minimum teknik bilgi gerektiren, hemen devreye giren çözümler.</p>
+  <p class="seg-subtitle">Hızlı kazanımlar, görünür etkiler.</p>
+
+  <div class="svc-grid cols-2">
+    <div class="svc-card">
+      <span class="svc-icon">💬</span>
+      <h4>AI Müşteri Asistanı</h4>
+      <p class="svc-desc">Web sitenize veya WhatsApp'ınıza entegre, 7/24 çalışan akıllı asistan. Ürün bilgisi verir, sipariş yönlendirir, randevu alır.</p>
+      <div class="svc-result"><span>Sonuç →</span> Maaş istemeyen, 7/24 çalışan bir müşteri temsilcisi.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">📝</span>
+      <h4>Otomatik İçerik Üretimi</h4>
+      <p class="svc-desc">Markanızın sesine uygun sosyal medya postları, blog yazıları, ürün açıklamaları otomatik üretilir.</p>
+      <div class="svc-result"><span>Sonuç →</span> İçerik üretim süreniz %80 kısalır.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">📊</span>
+      <h4>Reklam Performans Paneli</h4>
+      <p class="svc-desc">Google ve Meta reklamlarınızı tek ekranda görün. Hangi reklam kazandırıyor, hangisi kaybettiriyor — Türkçe ve anlaşılır.</p>
+      <div class="svc-result"><span>Sonuç →</span> Bütçe israfı önlenir, kararlar hızlanır.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">📩</span>
+      <h4>Akıllı E-posta / SMS</h4>
+      <p class="svc-desc">Sepeti terk eden müşteriye hatırlatma, doğum günü teklifi, satış sonrası öneri — tümü otomatik.</p>
+      <div class="svc-result"><span>Sonuç →</span> Dönüşüm oranları artar, müşteri sadakati güçlenir.</div>
+    </div>
+    <div class="svc-card" style="grid-column:1/-1">
+      <span class="svc-icon">🔍</span>
+      <h4>Rakip ve Pazar İzleme</h4>
+      <p class="svc-desc">Rakiplerinizin fiyatları, kampanyaları ve sosyal medya hareketleri otomatik takip edilir. Haftalık rapor olarak masanıza gelir.</p>
+      <div class="svc-result"><span>Sonuç →</span> Pazar fırsatlarını kaçırmazsınız.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEGMENT 02 ===== -->
+<div class="section seg-panel" id="seg1">
+  <p class="seg-intro"><strong>Verilerinizden öngörüler çıkarın.</strong> Stratejik kararlarınızı tahminlere değil, verilere dayandırın.</p>
+  <p class="seg-subtitle">Daha akıllı kararlar, ölçülebilir büyüme.</p>
+
+  <div class="svc-grid cols-2">
+    <div class="svc-card">
+      <span class="svc-icon">🎯</span>
+      <h4>Müşteri Davranış Analizi</h4>
+      <p class="svc-desc">Web sitesi, CRM ve sosyal medya verilerinden müşteri segmentlerini otomatik keşfeder. Kim satın alıyor, kim terk ediyor, neden?</p>
+      <div class="svc-result"><span>Sonuç →</span> Bütçe doğru kişilere gider, müşteri kaybı azalır.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">📈</span>
+      <h4>Satış Tahmin Motoru</h4>
+      <p class="svc-desc">Geçmiş verilerden gelecek satış trendlerini öngören model. Sezon, kampanya ve pazar etkilerini hesaba katar.</p>
+      <div class="svc-result"><span>Sonuç →</span> Stoktan bütçeye, tüm kararlar veriye dayanır.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">💰</span>
+      <h4>Reklam Bütçe Optimizasyonu</h4>
+      <p class="svc-desc">Hangi kanala ne kadar bütçe ayrılmalı sorusuna veri tabanlı cevap. Gerçek zamanlı performansla sürekli ayarlanır.</p>
+      <div class="svc-result"><span>Sonuç →</span> Aynı bütçeyle daha fazla dönüşüm.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🛍️</span>
+      <h4>Kişiselleştirme Motoru</h4>
+      <p class="svc-desc">Her müşteriye özel ürün önerileri ve kampanya sunumu. Gerçek davranış örüntülerine dayalı, otomatik çalışır.</p>
+      <div class="svc-result"><span>Sonuç →</span> Sepet büyüklüğü ve müşteri başına gelir artar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEGMENT 03 ===== -->
+<div class="section seg-panel" id="seg2">
+  <p class="seg-intro"><strong>AI'yı şirketinizin DNA'sına entegre edin.</strong> Donanım, yazılım ve eğitim dahil uçtan uca dönüşüm.</p>
+  <p class="seg-subtitle">Tam entegrasyon, kalıcı rekabet avantajı.</p>
+
+  <div class="svc-grid cols-2">
+    <div class="svc-card">
+      <span class="svc-icon">🤖</span>
+      <h4>AI İş Asistanları</h4>
+      <p class="svc-desc">Şirket içi süreçlere entegre akıllı asistanlar. Dosya yönetimi, rapor hazırlama, veri analizi, toplantı özetleme — günlük işleri otomatikleştirir.</p>
+      <div class="svc-result"><span>Sonuç →</span> Çalışanlar stratejik işlere odaklanır.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🖥️</span>
+      <h4>AI Altyapı Kurulumu</h4>
+      <p class="svc-desc">Firmanızın bünyesinde çalışan AI sunucuları. Hassas veriler dışarı çıkmaz. Donanım tedariki ve kurulumu dahil.</p>
+      <div class="svc-result"><span>Sonuç →</span> Veri güvenliği sağlanır, dış bağımlılık kalkar.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🔄</span>
+      <h4>Süreç Otomasyonu</h4>
+      <p class="svc-desc">Fatura işleme, sipariş takibi, stok yönetimi, müşteri kayıt süreçleri — tekrarlayan tüm operasyonlar insan müdahalesi olmadan çalışır.</p>
+      <div class="svc-result"><span>Sonuç →</span> Operasyon maliyeti düşer, hata oranı sıfıra yaklaşır.</div>
+    </div>
+    <div class="svc-card">
+      <span class="svc-icon">🏫</span>
+      <h4>Eğitim ve Dönüşüm Programı</h4>
+      <p class="svc-desc">Çalışanlarınıza AI araçlarını etkin kullanma eğitimi. Sadece kurulum değil, kurum kültürünü dijitale hazırlayan kapsamlı program.</p>
+      <div class="svc-result"><span>Sonuç →</span> Şirket genelinde AI benimsenir, yatırım geri döner.</div>
+    </div>
+  </div>
+</div>
+
+<div class="neon-divider"></div>
+
+<!-- COMPARISON -->
+<div class="section reveal">
+  <h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(.9rem,2vw,1.2rem);letter-spacing:.15em;color:var(--fg);margin-bottom:.5rem;text-align:center">HANGİ SEGMENT SİZE UYGUN?</h3>
+  <p style="text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:2rem">Küçük başlayın, büyüdükçe yükseltin.</p>
+
+  <div class="compare-strip">
+    <div class="compare-card">
+      <span class="cc-label">SEGMENT 01</span>
+      <div class="cc-title text-primary">HIZLI BAŞLA</div>
+      <div class="cc-row"><span class="cc-k">Kurulum</span><span class="cc-v">1–2 hafta</span></div>
+      <div class="cc-row"><span class="cc-k">Teknik bilgi</span><span class="cc-v">Gerekmez</span></div>
+      <div class="cc-row"><span class="cc-k">Geri dönüş</span><span class="cc-v">Anında</span></div>
+      <div class="cc-row"><span class="cc-k">Model</span><span class="cc-v">Aylık abonelik</span></div>
+    </div>
+    <div class="compare-card">
+      <span class="cc-label">SEGMENT 02</span>
+      <div class="cc-title text-primary">DERİN ANALİZ</div>
+      <div class="cc-row"><span class="cc-k">Kurulum</span><span class="cc-v">4–8 hafta</span></div>
+      <div class="cc-row"><span class="cc-k">Teknik bilgi</span><span class="cc-v">Biz yönetiriz</span></div>
+      <div class="cc-row"><span class="cc-k">Geri dönüş</span><span class="cc-v">1–3 ay</span></div>
+      <div class="cc-row"><span class="cc-k">Model</span><span class="cc-v">Proje + abonelik</span></div>
+    </div>
+    <div class="compare-card">
+      <span class="cc-label">SEGMENT 03</span>
+      <div class="cc-title text-primary">KURUMSAL AI</div>
+      <div class="cc-row"><span class="cc-k">Kurulum</span><span class="cc-v">2–6 ay</span></div>
+      <div class="cc-row"><span class="cc-k">Teknik bilgi</span><span class="cc-v">Biz yönetiriz</span></div>
+      <div class="cc-row"><span class="cc-k">Geri dönüş</span><span class="cc-v">3–6 ay</span></div>
+      <div class="cc-row"><span class="cc-k">Model</span><span class="cc-v">Proje + lisans + destek</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="neon-divider"></div>
+
+<div class="seg-cta reveal">
+  <p style="font-family:'Orbitron',sans-serif;font-size:clamp(1rem,2.5vw,1.6rem);letter-spacing:.1em;color:var(--fg);margin-bottom:1.5rem">Hangi seviye size uygun<span class="text-primary">?</span></p>
+  <a href="#iletisim">ÜCRETSİZ DANIŞMANLIK →</a>
+</div>
+
+<script>
+function showSeg(n){
+  document.querySelectorAll('.seg-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.seg-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
